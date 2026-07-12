@@ -1,0 +1,68 @@
+[build-system]
+requires = ["hatchling==1.27.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "proviso"
+version = "0.1.0"
+description = "Proviso repository foundation"
+requires-python = ">=3.11,<3.13"
+license = { text = "Proprietary" }
+dependencies = [
+  "alembic==1.18.5",
+  "asyncpg==0.30.0",
+  "fastapi==0.139.0",
+  "minio==7.2.18",
+  "pydantic==2.13.0",
+  "pydantic-settings==2.14.2",
+  "redis==8.0.1",
+  "sqlalchemy==2.0.51",
+  "uvicorn==0.51.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "detect-secrets==1.5.0",
+  "httpx==0.28.1",
+  "mypy==2.2.0",
+  "pip-tools==7.5.1",
+  "pre-commit==4.3.0",
+  "pytest==9.1.1",
+  "pytest-cov==7.0.0",
+  "ruff==0.15.20",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["app"]
+
+[tool.pytest.ini_options]
+addopts = "--strict-config --strict-markers"
+testpaths = ["tests"]
+
+[tool.coverage.run]
+branch = true
+source = ["app"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
+
+[tool.ruff.format]
+quote-style = "double"
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+warn_unreachable = true
+plugins = ["pydantic.mypy"]
+
+[[tool.mypy.overrides]]
+module = ["minio.*"]
+ignore_missing_imports = true

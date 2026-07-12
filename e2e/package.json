@@ -1,0 +1,14 @@
+{
+  "name": "proviso-e2e",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.0.0 <23.0.0" },
+  "scripts": { "test": "playwright test" },
+  "devDependencies": {
+    "@axe-core/playwright": "4.10.2",
+    "@playwright/test": "1.61.1",
+    "@types/node": "24.0.10",
+    "typescript": "5.9.3"
+  }
+}
