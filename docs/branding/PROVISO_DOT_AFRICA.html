@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proviso — Institutional capability, distributed.</title>
+<style>
+  :root {
+    --sans: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+    --mono: "SF Mono", ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace;
+    --serif: "Iowan Old Style", "Georgia", serif;
+    --ink: #111827;
+    --ink-soft: #6B7280;
+    --bg-light: #F9FAFB;
+    --rule: #E5E7EB;
+    
+    /* Base Semantic */
+    --c-elig: #10B981;
+    --c-inel: #EF4444;
+    --c-unsp: #6B7280;
+    --c-insf: #F59E0B;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-font-smoothing: antialiased; }
+
+  body, html {
+    width: 100%;
+    background: #FFFFFF;
+    color: var(--ink);
+    font-family: var(--sans);
+    overflow-x: hidden;
+  }
+
+  /* Typography */
+  .c3-wordmark { font-family: var(--sans); font-weight: 800; letter-spacing: -0.04em; }
+
+  /* Buttons */
+  .btn { display: inline-flex; align-items: center; justify-content: center; padding: 16px 32px; border-radius: 99px; font-weight: 600; font-size: 16px; cursor: pointer; transition: all 0.2s; border: none; font-family: var(--sans); gap: 12px; text-decoration: none; }
+  .btn-primary { background: var(--ink); color: #FFF; box-shadow: 0 10px 20px -5px rgba(0,0,0,0.2); }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 15px 25px -5px rgba(0,0,0,0.3); }
+  .btn-secondary { background: rgba(255,255,255,0.7); color: var(--ink); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border: 1px solid rgba(0,0,0,0.05); }
+  .btn-secondary:hover { background: rgba(255,255,255,1); }
+
+  /* Sections */
+  section { padding: 120px 40px; display: flex; flex-direction: column; align-items: center; position: relative; }
+  .container { max-width: 1100px; width: 100%; margin: 0 auto; }
+  
+  /* Section 1: Hero Container */
+  .hero {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+  }
+
+  /* Background Layer - Pure Semantic Mesh (Light) */
+  .mesh-bg { position: absolute; inset: -50%; z-index: 0; filter: blur(80px); animation: meshDrift 15s infinite alternate ease-in-out; opacity: 0.7; }
+  .mesh-bg {
+    background: radial-gradient(circle at 20% 30%, rgba(16,185,129,0.15) 0%, transparent 40%),
+                radial-gradient(circle at 80% 20%, rgba(239,68,68,0.15) 0%, transparent 40%),
+                radial-gradient(circle at 50% 80%, rgba(245,158,11,0.15) 0%, transparent 50%),
+                radial-gradient(circle at 10% 80%, rgba(107,114,128,0.2) 0%, transparent 40%);
+  }
+  @keyframes meshDrift {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(5%, 5%) scale(1.05); }
+  }
+
+  /* Navigation */
+  .nav {
+    position: relative; z-index: 10;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 32px 64px;
+    width: 100%;
+  }
+  .nav-links { display: flex; align-items: center; gap: 32px; font-size: 14px; font-weight: 500; }
+  .nav-links a { color: var(--ink); opacity: 0.7; text-decoration: none; transition: opacity 0.2s; }
+  .nav-links a:hover { opacity: 1; }
+
+  /* Hero Body Content */
+  .hero-content {
+    position: relative; z-index: 10;
+    flex-grow: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+    padding: 0 40px 80px; max-width: 900px; margin: 0 auto; width: 100%;
+  }
+
+  .hero-title { font-family: var(--serif); font-size: 88px; line-height: 1.05; margin-bottom: 24px; font-weight: 400; color: var(--ink); letter-spacing: -0.03em; }
+  .hero-sub { font-size: 22px; color: var(--ink-soft); line-height: 1.6; margin-bottom: 48px; font-family: var(--sans); font-weight: 400; max-width: 680px; }
+  .actions { display: flex; gap: 16px; }
+
+  /* Section 2: Thesis */
+  .sec-thesis { background: #FFFFFF; text-align: center; }
+  .thesis-headline { font-family: var(--sans); font-weight: 600; font-size: 48px; letter-spacing: -0.03em; line-height: 1.1; margin-bottom: 40px; color: var(--ink); max-width: 800px; margin-left: auto; margin-right: auto; }
+  .thesis-body { font-size: 20px; line-height: 1.6; color: var(--ink-soft); max-width: 720px; margin: 0 auto; }
+
+  /* Section 3: Trade Record */
+  .sec-record { background: var(--bg-light); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+  .record-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+  .record-title { font-family: var(--serif); font-size: 56px; line-height: 1.1; margin-bottom: 24px; letter-spacing: -0.02em; }
+  .record-sub { font-size: 18px; line-height: 1.6; color: var(--ink-soft); margin-bottom: 48px; }
+  
+  .feature-list { display: flex; flex-direction: column; gap: 32px; }
+  .feat-item { display: flex; gap: 16px; }
+  .feat-icon { width: 32px; height: 32px; border-radius: 8px; background: rgba(16,185,129,0.1); color: var(--c-elig); display: flex; align-items: center; justify-content: center; font-family: var(--mono); font-weight: bold; flex-shrink: 0; }
+  .feat-title { font-weight: 600; font-size: 18px; margin-bottom: 8px; color: var(--ink); }
+  .feat-desc { font-size: 15px; color: var(--ink-soft); line-height: 1.5; }
+
+  .visual-ledger { background: #FFFFFF; border: 1px solid var(--rule); border-radius: 16px; padding: 40px; box-shadow: 0 20px 40px -10px rgba(0,0,0,0.05); }
+  .ledger-row { display: flex; justify-content: space-between; padding: 16px 0; border-bottom: 1px dashed var(--rule); font-family: var(--mono); font-size: 12px; }
+  .ledger-row:last-child { border-bottom: none; padding-bottom: 0; }
+  .ledger-row:first-child { padding-top: 0; }
+  .l-key { color: var(--ink-soft); text-transform: uppercase; letter-spacing: 0.05em; }
+  .l-val { color: var(--ink); font-weight: 600; }
+  .l-badge { padding: 4px 8px; border-radius: 4px; background: rgba(16,185,129,0.1); color: var(--c-elig); }
+
+  /* Section 4: Doctrine */
+  .sec-doctrine { background: #111827; color: #FFFFFF; text-align: center; overflow: hidden; }
+  .doc-title { font-family: var(--serif); font-size: 64px; line-height: 1.1; margin-bottom: 32px; font-weight: 400; }
+  .doc-body { font-size: 22px; line-height: 1.6; color: rgba(255,255,255,0.7); max-width: 800px; margin: 0 auto; font-family: var(--sans); font-weight: 300; }
+  .asterisk { font-family: var(--serif); font-size: 240px; color: rgba(255,255,255,0.05); position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); line-height: 0; pointer-events: none; }
+
+  /* Section 5: Architecture */
+  .sec-arch { background: #FFFFFF; }
+  .arch-header { text-align: center; margin-bottom: 80px; }
+  .arch-title { font-family: var(--sans); font-weight: 600; font-size: 40px; margin-bottom: 16px; letter-spacing: -0.02em; }
+  .arch-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .node-card { border: 1px solid var(--rule); padding: 32px; border-radius: 12px; }
+  .node-title { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink-soft); margin-bottom: 24px; display: block; }
+  .node-list { list-style: none; display: flex; flex-direction: column; gap: 12px; font-size: 16px; font-weight: 500; }
+  .node-list li { display: flex; align-items: center; gap: 12px; }
+  .node-list li::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--c-elig); }
+
+  /* Section 6: Footer CTA */
+  .sec-cta { background: var(--bg-light); border-top: 1px solid var(--rule); text-align: center; padding: 160px 40px; }
+  
+  /* Animations (from previous) */
+  .quad { display: inline-grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+  .seq-quad i { width: 6px; height: 6px; border-radius: 2px; animation: seqRefined 2.4s infinite cubic-bezier(0.16, 1, 0.3, 1); opacity: 0.15; transform: scale(0.8) translateY(4px); }
+  .seq-quad i:nth-child(1) { background: var(--c-elig); animation-delay: 0.0s; }
+  .seq-quad i:nth-child(2) { background: var(--c-inel); animation-delay: 0.15s; }
+  .seq-quad i:nth-child(4) { background: var(--c-insf); animation-delay: 0.3s; }
+  .seq-quad i:nth-child(3) { background: var(--c-unsp); animation-delay: 0.45s; }
+  @keyframes seqRefined { 0%, 10% { opacity: 0.15; transform: scale(0.8) translateY(4px); } 15% { opacity: 1; transform: scale(1.05) translateY(-1px); } 25%, 80% { opacity: 1; transform: scale(1) translateY(0); } 90%, 100% { opacity: 0.15; transform: scale(0.8) translateY(4px); } }
+
+  .load-quad { animation: orbitSpin 3s infinite linear; position: relative; width: 14px; height: 14px; display: block; }
+  .load-quad i { position: absolute; width: 6px; height: 6px; border-radius: 1px; animation: orbitBreathe 1.5s infinite cubic-bezier(0.45, 0, 0.55, 1) alternate; }
+  .load-quad i:nth-child(1) { background: var(--c-elig); top: 0; left: 0; transform-origin: bottom right; animation-delay: 0.0s; }
+  .load-quad i:nth-child(2) { background: var(--c-inel); top: 0; right: 0; transform-origin: bottom left; animation-delay: 0.2s; }
+  .load-quad i:nth-child(4) { background: var(--c-insf); bottom: 0; right: 0; transform-origin: top left; animation-delay: 0.4s; }
+  .load-quad i:nth-child(3) { background: var(--c-unsp); bottom: 0; left: 0; transform-origin: top right; animation-delay: 0.6s; }
+  @keyframes orbitSpin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+  @keyframes orbitBreathe { 0% { transform: scale(1) translate(0, 0) rotate(0deg); opacity: 1; border-radius: 1px; } 100% { transform: scale(0.6) translate(4px, 4px) rotate(45deg); opacity: 0.4; border-radius: 3px; } }
+
+  /* Footer */
+  .footer { padding: 40px 64px; border-top: 1px solid var(--rule); display: flex; justify-content: space-between; font-size: 13px; color: var(--ink-soft); }
+</style>
+</head>
+<body>
+
+  <!-- Section 1: Hero -->
+  <section class="hero">
+    <div class="mesh-bg"></div>
+    <div class="nav">
+      <div class="c3-wordmark" style="font-size: 28px; color: var(--ink);">
+        proviso<span class="quad seq-quad" style="margin-left: 8px; transform: translateY(-4px); display: inline-grid;">
+          <i></i><i></i><i></i><i></i>
+        </span>
+      </div>
+      <div class="nav-links">
+        <a href="#">Platform</a>
+        <a href="#">Corridors</a>
+        <a href="#">Engine API</a>
+        <a href="#">Institutions</a>
+      </div>
+      <div style="display:flex; gap:24px; align-items:center;">
+        <a href="#" style="font-size:14px; font-weight:600; text-decoration:none; color:var(--ink);">Sign In</a>
+        <a href="#cta" class="btn btn-primary" style="padding: 10px 20px; font-size: 14px; gap: 8px;">Initialize Record</a>
+      </div>
+    </div>
+    
+    <div class="hero-content">
+      <h1 class="hero-title">Institutional capability,<br>distributed.</h1>
+      <p class="hero-sub">Proviso translates informal productive intent into persistent, evidence-backed trade records governed by continental law.</p>
+      
+      <div class="actions">
+        <button class="btn btn-primary">
+          <span class="load-quad"><i></i><i></i><i></i><i></i></span>
+          Running Assessment
+        </button>
+        <button class="btn btn-secondary">Explore Corridors</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: The Thesis -->
+  <section class="sec-thesis">
+    <div class="container">
+      <h2 class="thesis-headline">African enterprise is not constrained by a lack of ambition.</h2>
+      <p class="thesis-body">It is constrained by systems that make ambition expensive, opaque, and institutionally illegible. A trader may have a product, a buyer, and a viable corridor, yet still fail because the system requires them to become a customs expert, origin specialist, banker, and logistics coordinator simultaneously. Proviso is designed to absorb this institutional complexity.</p>
+    </div>
+  </section>
+
+  <!-- Section 3: The Core Object -->
+  <section class="sec-record">
+    <div class="container record-grid">
+      <div>
+        <h2 class="record-title">Describe what you want to trade.<br>We build the path.</h2>
+        <p class="record-sub">The Proviso Trade Record is the canonical economic object. It is a digital embodiment of economic intent as it matures into a trusted, institution-ready transaction.</p>
+        
+        <div class="feature-list">
+          <div class="feat-item">
+            <div class="feat-icon">1</div>
+            <div>
+              <div class="feat-title">Deterministic Engine</div>
+              <div class="feat-desc">Resolves HS6 classification, rules of origin, and tariffs. It fails closed rather than guessing.</div>
+            </div>
+          </div>
+          <div class="feat-item">
+            <div class="feat-icon" style="background:rgba(245,158,11,0.1); color:var(--c-insf);">2</div>
+            <div>
+              <div class="feat-title">Evidence Manifest</div>
+              <div class="feat-desc">Maps exactly what documents are required, verified, or missing for any specific corridor.</div>
+            </div>
+          </div>
+          <div class="feat-item">
+            <div class="feat-icon" style="background:rgba(107,114,128,0.1); color:var(--ink-soft);">3</div>
+            <div>
+              <div class="feat-title">Institutional Handoff</div>
+              <div class="feat-desc">Prepares the transaction for customs, finance, and insurance workflows without falsely claiming their authority.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Visual representation of the Ledger -->
+      <div class="visual-ledger">
+        <div style="font-family: var(--sans); font-weight: 600; font-size: 18px; margin-bottom: 24px; border-bottom: 1px solid var(--rule); padding-bottom: 16px;">Trade Record TR-8842</div>
+        <div class="ledger-row">
+          <span class="l-key">Scope</span>
+          <span class="l-val">Supported</span>
+        </div>
+        <div class="ledger-row">
+          <span class="l-key">Origin Outcome</span>
+          <span class="l-badge">Eligible</span>
+        </div>
+        <div class="ledger-row">
+          <span class="l-key">Determination Basis</span>
+          <span class="l-val">Complete</span>
+        </div>
+        <div class="ledger-row">
+          <span class="l-key">Evidence Readiness</span>
+          <span class="l-val" style="color:var(--c-insf);">6 of 8 Present</span>
+        </div>
+        <div class="ledger-row">
+          <span class="l-key">Finance Readiness</span>
+          <span class="l-val">Ready for Intake</span>
+        </div>
+        <div class="ledger-row">
+          <span class="l-key">Next Action</span>
+          <span class="l-val">Obtain Supplier Dec</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: Brand Doctrine -->
+  <section class="sec-doctrine">
+    <div class="asterisk">*</div>
+    <div class="container" style="position:relative; z-index:2;">
+      <h2 class="doc-title">The company whose word means exactly what it says.</h2>
+      <p class="doc-body">Most infrastructure platforms offer confident vagueness. We offer deterministic precision. When Proviso says something is true, you can inspect why. When we don't know, we say so. No AI hallucinations. No manufactured certainty. Pure execution.</p>
+    </div>
+  </section>
+
+  <!-- Section 5: Architecture / Coverage -->
+  <section class="sec-arch">
+    <div class="container">
+      <div class="arch-header">
+        <h2 class="arch-title">Continental scale.<br>Deterministic precision.</h2>
+        <p class="record-sub" style="text-align:center; max-width: 600px; margin: 0 auto;">Built for the African Continental Free Trade Area. Deploying across Tier A operational corridors to reduce the distance between productive capacity and cross-border trade.</p>
+      </div>
+      
+      <div class="arch-grid">
+        <div class="node-card">
+          <span class="node-title">West / Central Node</span>
+          <ul class="node-list">
+            <li>Nigeria</li>
+            <li>Ghana</li>
+            <li>Côte d’Ivoire</li>
+            <li>Senegal</li>
+            <li>Cameroon</li>
+          </ul>
+        </div>
+        <div class="node-card">
+          <span class="node-title">East Node</span>
+          <ul class="node-list">
+            <li style="opacity:0.5;">Kenya (Pending)</li>
+            <li style="opacity:0.5;">Uganda (Pending)</li>
+            <li style="opacity:0.5;">Tanzania (Pending)</li>
+            <li style="opacity:0.5;">Rwanda (Pending)</li>
+          </ul>
+        </div>
+        <div class="node-card">
+          <span class="node-title">Southern Node</span>
+          <ul class="node-list">
+            <li style="opacity:0.5;">South Africa (Pending)</li>
+            <li style="opacity:0.5;">Zambia (Pending)</li>
+            <li style="opacity:0.5;">Zimbabwe (Pending)</li>
+            <li style="opacity:0.5;">Mozambique (Pending)</li>
+            <li style="opacity:0.5;">Botswana (Pending)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 6: CTA -->
+  <section class="sec-cta" id="cta">
+    <div class="container">
+      <h2 class="hero-title" style="font-size: 64px;">Intent, made executable.</h2>
+      <button class="btn btn-primary" style="margin-top: 32px;">Initialize Trade Record</button>
+    </div>
+  </section>
+
+  <div class="footer">
+    <div>&copy; 2026 Proviso Platform. Open standard, proprietary assurance.</div>
+    <div style="display:flex; gap:24px;">
+      <a href="#" style="color:inherit; text-decoration:none;">Privacy</a>
+      <a href="#" style="color:inherit; text-decoration:none;">Terms</a>
+      <a href="#" style="color:inherit; text-decoration:none;">Manifest</a>
+    </div>
+  </div>
+
+</body>
+</html>

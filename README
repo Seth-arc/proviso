@@ -1,0 +1,866 @@
+# proviso
+
+**Precision origin. Continental trade intelligence.**
+
+proviso is a trade-assurance platform for African cross-border commerce.
+
+It helps exporters, institutions, financiers, insurers, and trade authorities convert an intended trade into a structured, evidence-backed, institution-ready transaction record.
+
+Its initial focus is AfCFTA rules of origin, tariff interpretation, evidence readiness, certification preparation, and transaction assurance.
+
+Its longer-term purpose is larger:
+
+> Reduce the cost of converting African productive intent into trusted, financeable, and executable cross-border trade.
+
+---
+
+## The problem
+
+African trade is constrained not only by poor policy or limited capital, but by extreme coordination costs.
+
+A trader may have:
+
+* a viable product;
+* an interested buyer;
+* productive capacity;
+* and a commercially plausible route;
+
+yet still fail to complete the trade because they must personally navigate:
+
+* rules of origin;
+* tariff schedules;
+* customs requirements;
+* certificate procedures;
+* evidence collection;
+* finance applications;
+* insurance requirements;
+* logistics;
+* and multiple institutions that do not share information.
+
+The same transaction is repeatedly reconstructed across forms, systems, spreadsheets, and institutional workflows.
+
+This creates:
+
+* repeated data entry;
+* inconsistent information;
+* avoidable rejection;
+* dependence on intermediaries;
+* administrative delay;
+* weak access to finance;
+* and high transaction costs for small exporters.
+
+proviso is designed to absorb this complexity.
+
+---
+
+## What proviso does
+
+proviso turns an informal trade intention into a persistent, structured, and reusable **Trade Record**.
+
+A user may begin with:
+
+> “We produce processed agricultural goods in Ghana and have a buyer in Nigeria. What do we need?”
+
+proviso progressively structures that intent into:
+
+1. the parties involved;
+2. the product and HS classification;
+3. the production process;
+4. the product-origin profile;
+5. the applicable trade corridor;
+6. the rules-of-origin pathway;
+7. tariff and operational-status information;
+8. required evidence;
+9. unresolved facts;
+10. certification and customs readiness;
+11. finance and insurance readiness;
+12. institutional submissions;
+13. transaction outcomes;
+14. and a durable audit history.
+
+The result is not simply an answer or a report.
+
+It is an institution-readable transaction record that can move across multiple workflows without being rebuilt from scratch.
+
+---
+
+## Product architecture
+
+```text
+proviso Engine
+      ↓
+proviso Trade Record
+      ↓
+Institutional Decision Services
+```
+
+### proviso Engine
+
+The deterministic rules and assurance layer.
+
+It evaluates supported transactions using:
+
+* canonical HS6 classifications;
+* product-specific rules of origin;
+* general-origin rules;
+* tariff schedules;
+* operational status;
+* evidence requirements;
+* typed production facts;
+* effective dates;
+* and versioned legal sources.
+
+The same released data, normalized facts, Engine version, and assessment date must produce the same result.
+
+### proviso Trade Record
+
+The canonical transaction object.
+
+It preserves:
+
+* declarations;
+* verified facts;
+* product-origin information;
+* evidence;
+* determinations;
+* institutional policies;
+* institutional decisions;
+* submissions;
+* changes;
+* and outcomes.
+
+The Trade Record begins before a formal transaction exists and continues through completion and post-clearance history.
+
+### Institutional Decision Services
+
+Workflow services that prepare and route a Trade Record into external institutional processes.
+
+Initial workflow classes include:
+
+* customs and certification readiness;
+* trade-finance readiness;
+* insurance readiness;
+* evidence review and remediation;
+* institutional intake;
+* and corridor intelligence.
+
+proviso supports these decisions without falsely claiming the authority of the institutions that own them.
+
+---
+
+## Core principles
+
+### Agency without expertise
+
+Users should not need to become customs, legal, finance, and logistics experts before they can trade.
+
+### Authority without opacity
+
+Every material result should show:
+
+* who owns it;
+* what source supports it;
+* which version applied;
+* when it applied;
+* and what limitations remain.
+
+### Deterministic legal ownership
+
+AI does not decide eligibility.
+
+Legal and regulatory determinations remain inside the deterministic Engine.
+
+### Fail closed
+
+Missing, unsupported, stale, contradictory, or unverifiable information must not become a positive determination.
+
+### Reuse before reconstruction
+
+Verified information should be reused across transactions and institutions instead of repeatedly collected.
+
+### Coordination without institutional impersonation
+
+proviso coordinates external workflows but does not issue customs, finance, insurance, or certification decisions unless authority is explicitly delegated.
+
+### Open standard, proprietary assurance
+
+The Trade Record and interoperability model may be publicly specified.
+
+The assurance network, corpus operations, workflow mappings, remediation logic, and outcome intelligence form the defensible platform layer.
+
+---
+
+## Transaction Assurance Determination
+
+proviso’s primary Platform question is:
+
+> Is this proposed trade sufficiently verified, complete, and institution-ready to proceed to a named workflow—and, if not, exactly what must happen next?
+
+The answer is represented as a multidimensional **Trade Assurance Vector**.
+
+Example:
+
+| Dimension               | Example result                           |
+| ----------------------- | ---------------------------------------- |
+| Scope                   | Supported                                |
+| Product classification  | Confirmed                                |
+| Origin outcome          | Eligible                                 |
+| Determination basis     | Complete                                 |
+| Evidence readiness      | 6 of 8 requirements present              |
+| Operational status      | Preference operational                   |
+| Certification readiness | Additional supplier declaration required |
+| Customs readiness       | Not ready                                |
+| Finance readiness       | Ready for preliminary intake             |
+| Integrity signals       | Two inconsistencies                      |
+| Human review            | Required                                 |
+| Replay                  | Snapshot frozen                          |
+
+proviso does not collapse legal eligibility, evidence readiness, operational status, finance readiness, or institutional acceptance into one universal score.
+
+---
+
+## Authority model
+
+Every material field or decision should have an explicit authority class.
+
+* `AUTHORITATIVE_SOURCE`
+* `ENGINE_DETERMINATION`
+* `INSTITUTION_VERIFIED`
+* `USER_DECLARED`
+* `INSTITUTION_POLICY`
+* `INSTITUTION_DECISION`
+* `HUMAN_REVIEW`
+* `ADVISORY`
+
+This prevents official law, proviso calculations, user claims, institutional policies, and AI explanations from being confused.
+
+---
+
+## Trade Record lifecycle
+
+```text
+Trade Intent
+    ↓
+Trade Opportunity
+    ↓
+Party and Product Profiles
+    ↓
+Product-Origin Profile
+    ↓
+Corridor and Regulatory Assessment
+    ↓
+Evidence Package
+    ↓
+Institution-Ready Transaction
+    ↓
+Customs / Certification / Finance / Insurance Submission
+    ↓
+Shipment and Border Events
+    ↓
+Institutional Outcome
+    ↓
+Post-Clearance and Historical Record
+```
+
+Historical decisions are preserved rather than overwritten.
+
+---
+
+## Core domain objects
+
+### Party Profile
+
+Represents:
+
+* exporter;
+* importer;
+* buyer;
+* seller;
+* supplier;
+* manufacturer;
+* institution;
+* insurer;
+* logistics provider;
+* authority;
+* and authorized representative.
+
+### Product-Origin Profile
+
+Represents reusable product and production information:
+
+* HS version;
+* canonical HS6;
+* product description;
+* manufacturing facility;
+* production process;
+* bill of materials;
+* supplier origins;
+* transformation rules;
+* origin pathway;
+* evidence;
+* validity period;
+* and invalidation conditions.
+
+### Corridor Profile
+
+Represents:
+
+* export and import jurisdictions;
+* transit jurisdictions;
+* ports and border posts;
+* applicable institutions;
+* tariffs;
+* origin requirements;
+* permits;
+* operational status;
+* effective dates;
+* and known friction.
+
+### Transaction Instance
+
+Represents:
+
+* buyer and seller;
+* product;
+* quantity;
+* value;
+* currency;
+* invoice;
+* delivery terms;
+* route;
+* finance request;
+* insurance request;
+* shipment details;
+* and institutional submissions.
+
+### Evidence Manifest
+
+Represents:
+
+* required evidence;
+* supplied evidence;
+* issuer;
+* holder;
+* validity;
+* verification state;
+* related facts;
+* contradictions;
+* institutional acceptance;
+* and revocation.
+
+### Decision Record
+
+Represents:
+
+* Engine output;
+* source versions;
+* institutional policy overlays;
+* human reviews;
+* institutional decisions;
+* overrides;
+* snapshots;
+* and replay information.
+
+---
+
+## AI boundary
+
+AI may assist with:
+
+* natural-language intake;
+* candidate fact extraction;
+* clarification questions;
+* navigation;
+* explanation;
+* approved translation;
+* and non-authoritative next actions.
+
+AI must not:
+
+* determine legal eligibility;
+* silently choose an HS code;
+* infer missing production facts as truth;
+* alter Engine-owned fields;
+* issue institutional decisions;
+* fabricate evidence;
+* fabricate sources;
+* or present unsupported conclusions as authoritative.
+
+The deterministic service must remain usable when the AI layer is unavailable.
+
+---
+
+## Continental architecture
+
+proviso is continental in architecture and multi-regional in deployment.
+
+### West and Central Africa
+
+Initial strategic focus:
+
+* Nigeria;
+* Ghana;
+* Côte d’Ivoire;
+* Senegal;
+* Cameroon.
+
+Primary emphasis:
+
+* AfCFTA preference navigation;
+* origin and certificate readiness;
+* English–French interoperability;
+* first-time exporter support;
+* and trade-finance pipeline preparation.
+
+### East Africa
+
+Initial strategic focus:
+
+* Kenya;
+* Uganda;
+* Tanzania;
+* Rwanda.
+
+Primary emphasis:
+
+* customs interoperability;
+* transit corridors;
+* coastal-to-landlocked trade;
+* reusable regional documentation;
+* and cross-border SME workflows.
+
+### Southern Africa
+
+Initial strategic focus:
+
+* South Africa;
+* Zambia;
+* Zimbabwe;
+* Mozambique;
+* Botswana.
+
+Primary emphasis:
+
+* complex bills of material;
+* regional manufacturing;
+* supplier declarations;
+* industrial trade finance;
+* transit guarantees;
+* and post-clearance workflows.
+
+These countries represent Platform targets, not automatic claims of released deterministic coverage.
+
+---
+
+## Corridor coverage tiers
+
+### Tier A: Operational Assurance Corridor
+
+Requires:
+
+* promoted legal corpus;
+* verified tariffs;
+* operational-status data;
+* supported product coverage;
+* evidence mappings;
+* institutional mappings;
+* golden cases;
+* real transaction testing;
+* at least one institutional workflow;
+* provenance;
+* replay;
+* monitoring;
+* and support ownership.
+
+### Tier B: Assessment Corridor
+
+Provides:
+
+* origin assessment;
+* tariff assessment;
+* selected evidence requirements;
+* deterministic tests;
+* limited routing;
+* and explicit limitations.
+
+### Tier C: Intelligence Corridor
+
+Provides:
+
+* corridor profile;
+* institutions;
+* public requirements;
+* known friction;
+* source references;
+* and readiness guidance.
+
+Tier C does not produce a complete Transaction Assurance Determination.
+
+---
+
+## Trade Assurance Packs
+
+The expansion unit is:
+
+```text
+directed corridor
+× sector or product family
+× institutional workflow
+```
+
+A Trade Assurance Pack may contain:
+
+* priority HS6 products;
+* origin rules;
+* tariffs;
+* operational status;
+* licences and permits;
+* responsible institutions;
+* evidence requirements;
+* certificate workflows;
+* customs mappings;
+* finance mappings;
+* insurance mappings;
+* golden cases;
+* integration contracts;
+* escalation procedures;
+* and support ownership.
+
+This allows proviso to sell as a continental Platform while deepening operational coverage through bounded, verifiable deployments.
+
+---
+
+## Multi-party coordination
+
+The Trade Record is designed as a collaborative economic object.
+
+A transaction may involve:
+
+* exporter;
+* supplier;
+* manufacturer;
+* buyer;
+* bank;
+* DFI;
+* insurer;
+* customs broker;
+* logistics provider;
+* certificate issuer;
+* and customs authority.
+
+Each participant should be able to contribute, verify, dispute, or consume only the information appropriate to their role and authorization.
+
+Examples include:
+
+* a supplier confirming material origin;
+* a buyer confirming purchase intent;
+* a bank requesting additional finance information;
+* an insurer requesting route evidence;
+* a broker preparing a customs submission;
+* and an authority returning a correction request.
+
+---
+
+## Institutional infrastructure threshold
+
+proviso becomes infrastructure when an external institution accepts a Trade Record directly into its workflow without requiring the transaction to be reconstructed.
+
+The first proof is:
+
+> An institution accepts baseline Trade Record information without mandatory re-entry and returns its case identifier, status, evidence requests, and outcomes.
+
+The stronger proof is:
+
+> The same Trade Record is reused by two or more independent institutions.
+
+A PDF export alone is not institutional integration.
+
+---
+
+## State-resilient value
+
+proviso should create value before universal government integration exists.
+
+It can:
+
+* map official requirements;
+* structure facts;
+* prepare evidence;
+* generate institution-readable packages;
+* create machine-readable exports;
+* preserve submission history;
+* track manual handoffs;
+* and record responses.
+
+The doctrine is:
+
+> **Integrate where possible; route around fragmentation where necessary.**
+
+proviso must not bypass lawful authority, falsify certification, evade customs, or impersonate a regulator.
+
+---
+
+## Compounding platform advantage
+
+Every transaction should improve operational intelligence through permissioned learning.
+
+### Requirement intelligence
+
+Which requirements matter in practice?
+
+### Evidence intelligence
+
+Which evidence is requested, accepted, rejected, missing, expired, or misunderstood?
+
+### Corridor intelligence
+
+Where do delay, inconsistency, rejection, and abandonment accumulate?
+
+### Transaction-formation intelligence
+
+Why do commercially plausible trade intentions fail to become completed transactions?
+
+### Interoperability intelligence
+
+How can the same Trade Record move across multiple institutions?
+
+The compounding loop is:
+
+```text
+More Trade Records
+→ more institutional acceptance
+→ more returned outcomes
+→ better preparation and routing
+→ higher transaction progression
+→ more exporter and institutional demand
+→ more integrations
+→ more Trade Records
+```
+
+Transaction outcomes may improve workflow and intelligence.
+
+They must not silently change deterministic legal truth.
+
+---
+
+## Strategic moat
+
+The defensible asset is not primarily the interface.
+
+It is the combined system of:
+
+* executable legal corpus;
+* canonical Trade Record;
+* reusable Product-Origin Profiles;
+* institutional workflow mappings;
+* accepted evidence graph;
+* institutional acceptance;
+* integration footprint;
+* remediation intelligence;
+* transaction outcomes;
+* and corridor operational knowledge.
+
+A competitor may copy the interface.
+
+It cannot quickly reproduce years of permissioned, institution-linked transaction history.
+
+---
+
+## Success metrics
+
+### Primary strategic metric
+
+> Incremental transaction value and transaction count advanced to a subsequent institutional or operational stage because of proviso.
+
+### Higher-order metric
+
+> Verified trade progression per unit of time and institutional effort.
+
+### Additional measures
+
+* time from intent to institution-ready record;
+* repeated-data-entry reduction;
+* evidence-rejection reduction;
+* clarification reduction;
+* analyst time saved;
+* institutions accepting Trade Records;
+* records reused across institutions;
+* reusable profiles;
+* returned institutional outcomes;
+* first-time exporters reaching formal review;
+* and smaller transactions made economically reviewable.
+
+Usage volume must not substitute for legal correctness, source integrity, privacy, or institutional trust.
+
+---
+
+## Trust and safety doctrine
+
+The most serious failure is:
+
+> proviso represents a transaction as legally or institutionally ready when the effective law, facts, evidence, supported scope, or competent authority does not justify that conclusion.
+
+Other catastrophic risks include:
+
+* cross-tenant data exposure;
+* AI fabrication presented as authority;
+* corrupted legal sources;
+* false fraud allegations;
+* malicious source promotion;
+* political capture;
+* historical decision rewriting;
+* and unauthorized surveillance.
+
+The governing principle is:
+
+> **Move fast on user experience, workflow discovery, distribution, and integrations. Move deliberately on truth, identity, authority, security, and institutional reliance.**
+
+---
+
+## Project status
+
+proviso is under active development.
+
+Current implementation is deliberately narrower than the Platform vision.
+
+Existing capabilities and future requirements must remain clearly distinguished.
+
+Current support for a country, corridor, product, tariff, workflow, or institutional integration should be verified through the applicable release manifest and coverage statement.
+
+---
+
+## Repository structure
+
+A typical repository structure may include:
+
+```text
+app/
+  api/
+  engine/
+  models/
+  schemas/
+  services/
+  corpus/
+  audit/
+  integrations/
+
+frontend/
+  src/
+  public/
+
+docs/
+  architecture/
+  corpus/
+  product/
+  security/
+  operations/
+
+tests/
+  unit/
+  integration/
+  golden/
+  load/
+  security/
+```
+
+The actual repository structure and runtime contracts remain authoritative.
+
+---
+
+## Documentation
+
+Core documents should include:
+
+* proviso Platform Strategy;
+* proviso Platform PRD;
+* proviso Engine PRD;
+* Institutional Workflow PRDs;
+* Engine Release Manifest;
+* coverage statement;
+* architecture decisions;
+* corpus registry;
+* security model;
+* privacy model;
+* API contracts;
+* operational runbooks;
+* and migration plans.
+
+---
+
+## Development principles
+
+Contributions must preserve:
+
+* deterministic Engine ownership;
+* fail-closed behavior;
+* explicit unsupported scope;
+* authority separation;
+* provenance;
+* snapshot freezing;
+* replay;
+* browser and machine trust boundaries;
+* tenant isolation;
+* idempotency;
+* API compatibility;
+* event versioning;
+* and transparent coverage claims.
+
+No contribution should silently weaken these invariants.
+
+---
+
+## Contributing
+
+Before contributing:
+
+1. read the relevant PRD and architecture decision;
+2. identify the requirement being implemented;
+3. preserve existing deterministic and audit contracts;
+4. add the narrowest meaningful test;
+5. update documentation;
+6. avoid unsupported scope claims;
+7. and provide current-candidate verification evidence.
+
+Institution-specific requests should be classified as:
+
+* configuration;
+* integration;
+* governed extension;
+* reusable core capability;
+* or rejected bespoke customization.
+
+---
+
+## Security
+
+Do not report security vulnerabilities through public issues.
+
+Use the private security reporting process defined in `SECURITY.md`.
+
+Secrets must never be committed to the repository or exposed to browser clients.
+
+---
+
+## Long-term ambition
+
+Within five years:
+
+> No serious African cross-border trade transaction should reach finance, customs, certification, or insurance review without a reusable, verifiable proviso Trade Record—or an interoperable equivalent.
+
+The long-term end state is:
+
+> **A continental economic execution layer that converts distributed African productive intent into coordinated economic action.**
+
+---
+
+## License
+
+The repository license and the licensing model for the Trade Record specification, Engine, corpus, and institutional modules should be documented separately.
+
+The Platform may ultimately use different licensing models for:
+
+* open interoperability specifications;
+* proprietary software;
+* corpus assets;
+* institutional modules;
+* and hosted services.

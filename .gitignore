@@ -5,7 +5,5 @@
 /.vscode
 
 # Private product documentation and prompt books must remain local.
-/docs/
 /*PROMPT_BOOK*
 /README
-/DECISIONS.md
